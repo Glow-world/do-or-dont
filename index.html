@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DO OR DON'T — A Brand And A Way Of Living</title>
+<meta name="description" content="DO OR DON'T (D.O.D). Black and white. No middle ground. A brand and a way of living.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070707;
+  --ink-2:#0e0e0e;
+  --paper:#f4f3ef;
+  --lime:#9dff3c;
+  --gold:#c9a24a;
+  --grey:#8a8a86;
+  --line:rgba(244,243,239,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.display{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.86}
+
+/* grain */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.045;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--lime);color:#050505;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:7px 0}
+.ticker__row{display:inline-block;animation:slide 34s linear infinite}
+.ticker__row span{padding:0 18px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(7,7,7,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font-family:'Anton',Impact,sans-serif;font-size:22px;letter-spacing:.02em;line-height:1}
+.logo i{font-style:normal;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey)}
+.links{display:flex;gap:30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.links a{position:relative;padding:4px 0;color:#cfcfc9;transition:color .25s}
+.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--lime);transition:width .3s}
+.links a:hover{color:#fff}
+.links a:hover::after{width:100%}
+.nav-cta{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--paper);padding:11px 20px;transition:.25s;white-space:nowrap}
+.nav-cta:hover{background:var(--paper);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh - 100px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero__bg{position:absolute;inset:0;background:url('assets/hero2.jpg') center 32%/cover no-repeat;filter:grayscale(1) contrast(1.1) brightness(1.04)}
+.hero__bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 55% at 22% 78%, rgba(157,255,60,.16), transparent 70%),
+  radial-gradient(45% 40% at 82% 18%, rgba(201,162,74,.13), transparent 72%),
+  linear-gradient(180deg, rgba(7,7,7,.8) 0%, rgba(7,7,7,.16) 36%, rgba(7,7,7,.72) 72%, rgba(7,7,7,.95) 100%)}
+.hero__inner{position:relative;z-index:2;padding:clamp(56px,9vh,120px) 0 46px;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--lime);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--lime)}
+h1.hero__title{font-size:clamp(64px,15.5vw,190px)}
+h1.hero__title .or{color:transparent;-webkit-text-stroke:1.5px rgba(244,243,239,.62)}
+.hero__tag{font-size:clamp(16px,2.2vw,23px);color:var(--gold);margin:20px 0 0;max-width:600px;font-weight:400;letter-spacing:.005em;line-height:1.45}
+.hero__tag b{color:var(--gold);font-weight:600}
+.hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:16px 32px;border:1px solid var(--paper);transition:.25s}
+.btn--fill{background:var(--paper);color:var(--ink)}
+.btn--fill:hover{background:var(--lime);border-color:var(--lime);color:#050505}
+.btn--ghost:hover{background:rgba(244,243,239,.1)}
+.hero__meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.hero__meta b{display:block;color:var(--paper);font-size:12px;letter-spacing:.14em;margin-top:5px}
+
+/* ---------- marquee ---------- */
+.marquee{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--ink-2)}
+.marquee__row{display:inline-block;animation:slide 40s linear infinite}
+.marquee__row span{font-family:'Anton',Impact,sans-serif;font-size:clamp(26px,4.4vw,52px);text-transform:uppercase;padding:0 26px;color:transparent;-webkit-text-stroke:1px rgba(244,243,239,.4)}
+.marquee__row span:nth-child(even){color:var(--paper);-webkit-text-stroke:0}
+.marquee__row em{font-style:normal;color:var(--lime);-webkit-text-stroke:0;padding:0 26px;font-family:'Anton',Impact,sans-serif;font-size:clamp(26px,4.4vw,52px)}
+
+/* ---------- generic section ---------- */
+section{position:relative}
+.pad{padding:clamp(64px,10vw,120px) 0}
+.kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--lime);margin-bottom:16px}
+h2{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(34px,6vw,72px);line-height:.92;letter-spacing:-.005em}
+.lead{font-size:clamp(15px,1.5vw,18px);color:#b9b9b3;max-width:640px;margin-top:20px}
+
+/* ---------- code / manifesto ---------- */
+.code{border-bottom:1px solid var(--line)}
+.code__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,84px);align-items:start}
+.code__statement{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(30px,4.6vw,56px);line-height:.98}
+.code__statement .hl{color:var(--lime)}
+.code__statement .hl-gold{color:var(--gold)}
+.rule{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rule:first-child{border-top:1px solid var(--line)}
+.rule__num{font-family:'Anton',Impact,sans-serif;font-size:20px;color:var(--gold);line-height:1.4}
+.rule h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.rule p{font-size:14.5px;color:#a5a5a0}
+
+/* ---------- mark ---------- */
+.mark{background:var(--paper);color:#0a0a0a;border-bottom:1px solid rgba(0,0,0,.1)}
+.mark .kicker{color:#8a6d1f}
+.mark__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.mark__art{position:relative;background:#000;overflow:hidden}
+.mark__art img{width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.05)}
+.mark__art::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(0,0,0,.6);pointer-events:none}
+.mark p{font-size:clamp(15px,1.6vw,18px);color:#3d3d3a;margin-top:18px;max-width:560px}
+.mark__saying{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(22px,3.1vw,38px);line-height:1.06;margin-top:26px;color:#0a0a0a}
+.mark__saying .g{color:#8a6d1f}
+.mark__saying .l{color:#5f9c14}
+.swatches{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.swatch{display:flex;align-items:center;gap:9px;border:1px solid rgba(0,0,0,.16);padding:8px 14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+
+/* ---------- drop ---------- */
+.drop__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.drop__head .lead{margin-top:14px}
+.badge{font-size:10px;letter-spacing:.24em;text-transform:uppercase;border:1px solid var(--line);padding:9px 16px;color:var(--grey);white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,2.4vw,28px)}
+.card{position:relative;background:var(--ink-2);border:1px solid var(--line);overflow:hidden;transition:border-color .3s, transform .4s}
+.card:hover{border-color:rgba(157,255,60,.45);transform:translateY(-4px)}
+.card__img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#000}
+.card__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card__img img{transform:scale(1.045)}
+.card__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,7,7,.7))}
+.card__tag{position:absolute;top:12px;left:12px;z-index:2;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:rgba(7,7,7,.72);border:1px solid var(--line);padding:6px 10px;color:#e7e7e2}
+.card__tag--lime{background:var(--lime);color:#050505;border-color:var(--lime);font-weight:700}
+.card__body{padding:20px 20px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.card__body h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.card__body p{font-size:12px;color:var(--grey);letter-spacing:.02em}
+.card__price{font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap;border-bottom:1px solid rgba(201,162,74,.4);padding-bottom:3px}
+
+/* ---------- bw band ---------- */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2)}
+.band__inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.band__words{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(38px,7vw,96px);line-height:.88}
+.band__words span{display:block}
+.band__words .w1{color:var(--paper)}
+.band__words .w2{color:transparent;-webkit-text-stroke:1.4px var(--paper)}
+.band__words .w3{color:var(--lime)}
+.band p{color:#b0b0aa;font-size:clamp(14.5px,1.5vw,17px);max-width:460px}
+.band p + p{margin-top:14px}
+
+/* ---------- join ---------- */
+.join{background:var(--paper);color:#0a0a0a;text-align:center}
+.join h2{color:#0a0a0a}
+.join .kicker{color:#8a6d1f}
+.join p{color:#454542;max-width:560px;margin:18px auto 0;font-size:clamp(15px,1.6vw,17px)}
+.join__actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.join .btn{border-color:#0a0a0a}
+.join .btn--fill{background:#0a0a0a;color:var(--paper)}
+.join .btn--fill:hover{background:#5f9c14;border-color:#5f9c14;color:#fff}
+.join .btn--ghost:hover{background:rgba(0,0,0,.06)}
+.join__note{margin-top:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a85}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 30px}
+.foot__grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.foot__logo{font-family:'Anton',Impact,sans-serif;font-size:clamp(30px,5vw,54px);text-transform:uppercase;line-height:.9}
+.foot__logo small{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:10px;font-weight:500}
+.foot__links{display:flex;gap:44px;flex-wrap:wrap;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a8a8a2}
+.foot__links a:hover{color:var(--lime)}
+.foot__col b{display:block;font-size:9.5px;letter-spacing:.26em;color:var(--grey);margin-bottom:12px;font-weight:600}
+.foot__col div + div{margin-top:8px}
+.foot__base{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6f6f6a}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .code__grid,.mark__grid,.band__inner{grid-template-columns:1fr}
+  .links{display:none}
+  .hero{min-height:auto}
+  .hero__inner{padding-top:clamp(90px,18vh,140px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker__row,.marquee__row{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="ticker"><div class="ticker__row" id="tick">
+  <span>Do Or Don't</span><span>·</span><span>A Brand And A Way Of Living</span><span>·</span><span>Black &amp; White Only</span><span>·</span><span>No Middle Ground</span><span>·</span>
+  <span>Do Or Don't</span><span>·</span><span>A Brand And A Way Of Living</span><span>·</span><span>Black &amp; White Only</span><span>·</span><span>No Middle Ground</span><span>·</span>
+</div></div>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#top"><b>D.O.D</b><i>Do Or Don't</i></a>
+    <div class="links">
+      <a href="#code">The Code</a>
+      <a href="#mark">The Mark</a>
+      <a href="#drop">Drop 001</a>
+      <a href="#join">Get In</a>
+    </div>
+    <a class="nav-cta" href="https://instagram.com/doordont434" target="_blank" rel="noopener">DM To Order</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="wrap">
+      <div class="eyebrow">Est. D.O.D — Black &amp; White</div>
+      <h1 class="hero__title display">Do <span class="or">Or</span> Don't</h1>
+      <p class="hero__tag"><b>“Do Or Don’t — it’s a brand and a way of living.”</b><br>Pick a side. Wear it.</p>
+      <div class="hero__actions">
+        <a class="btn btn--fill" href="#drop">See The Drop</a>
+        <a class="btn btn--ghost" href="https://instagram.com/doordont434" target="_blank" rel="noopener">Order By DM</a>
+      </div>
+      <div class="hero__meta">
+        <div>Palette <b>Black / White</b></div>
+        <div>Accents <b>Green / Gold</b></div>
+        <div>Drop <b>001 — Live</b></div>
+        <div>Made In <b>Small Batches</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__row">
+    <span>Do</span><em>/</em><span>Or</span><em>/</em><span>Don't</span><em>/</em>
+    <span>Do</span><em>/</em><span>Or</span><em>/</em><span>Don't</span><em>/</em>
+    <span>Do</span><em>/</em><span>Or</span><em>/</em><span>Don't</span><em>/</em>
+  </div>
+</div>
+
+<!-- THE CODE -->
+<section class="pad code" id="code">
+  <div class="wrap code__grid">
+    <div class="rv">
+      <div class="kicker">The Code</div>
+      <div class="code__statement">
+        Most people live in the <span class="hl-gold">maybe</span>.<br>
+        We don't.<br>
+        You <span class="hl">do</span>, or you <span class="hl">don't</span>.
+      </div>
+      <p class="lead">DO OR DON'T isn't a slogan. It's a decision you make every morning before the world gets a say. Half-effort is a full loss. Say it, mean it, move.</p>
+    </div>
+    <div class="rv">
+      <div class="rule">
+        <div class="rule__num">01</div>
+        <div><h3>Decide Fast</h3><p>Hesitation is a decision too. Make the call, then own it.</p></div>
+      </div>
+      <div class="rule">
+        <div class="rule__num">02</div>
+        <div><h3>No Half Moves</h3><p>If it's worth doing, it's worth doing all the way or not at all.</p></div>
+      </div>
+      <div class="rule">
+        <div class="rule__num">03</div>
+        <div><h3>Wear Your Answer</h3><p>The fit says what you already decided. Let it speak first.</p></div>
+      </div>
+      <div class="rule">
+        <div class="rule__num">04</div>
+        <div><h3>Move Different</h3><p>Standards over trends. Consistency over hype. Build, don't borrow.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE MARK -->
+<section class="pad mark" id="mark">
+  <div class="wrap mark__grid">
+    <div class="mark__art rv">
+      <img src="assets/brand-art.jpg" alt="DO OR DON'T brand artwork — hooded figure with money, neon green and gold on black">
+    </div>
+    <div class="rv">
+      <div class="kicker">The Mark</div>
+      <h2>D.O.D</h2>
+      <p>Three letters. One answer. The mark carries the whole idea: a hooded figure, the money in hand, the green glow behind it. Black and white holding everything together, green and gold cutting through.</p>
+      <div class="mark__saying">“Do Or Don’t<br>it’s a brand and<br><span class="l">a way of living</span>.”</div>
+      <div class="swatches">
+        <div class="swatch"><span class="dot" style="background:#0a0a0a"></span>Black</div>
+        <div class="swatch"><span class="dot" style="background:#fff"></span>White</div>
+        <div class="swatch"><span class="dot" style="background:#5f9c14"></span>Green</div>
+        <div class="swatch"><span class="dot" style="background:#c9a24a"></span>Gold</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DROP -->
+<section class="pad" id="drop">
+  <div class="wrap">
+    <div class="drop__head">
+      <div class="rv">
+        <div class="kicker">Drop 001</div>
+        <h2>The First Run</h2>
+        <p class="lead">Black and white only. Green and gold detailing. Limited pieces, made to be worn hard.</p>
+      </div>
+      <div class="badge rv">Sizes &amp; Pricing — DM @doordont434</div>
+    </div>
+    <div class="grid3">
+      <article class="card rv">
+        <div class="card__img">
+          <span class="card__tag card__tag--lime">Core</span>
+          <img src="assets/tee-black2.jpg" alt="Black D.O.D tee">
+        </div>
+        <div class="card__body">
+          <div><h3>Blackout Tee</h3><p>Heavyweight black · D.O.D chest mark</p></div>
+          <div class="card__price">DM To Order</div>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="card__img">
+          <span class="card__tag">Essential</span>
+          <img src="assets/tee-white.jpg" alt="White D.O.D tee">
+        </div>
+        <div class="card__body">
+          <div><h3>Paper Tee</h3><p>Clean white · gold-line D.O.D mark</p></div>
+          <div class="card__price">DM To Order</div>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="card__img">
+          <span class="card__tag card__tag--lime">Loudest</span>
+          <img src="assets/hoodie2.jpg" alt="Black DO OR DON'T hoodie">
+        </div>
+        <div class="card__body">
+          <div><h3>Statement Hoodie</h3><p>Full wordmark · green underline</p></div>
+          <div class="card__price">DM To Order</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- B&W BAND -->
+<section class="band pad">
+  <div class="wrap band__inner">
+    <div class="band__words rv">
+      <span class="w1">Black</span>
+      <span class="w2">&amp; White</span>
+      <span class="w3">Only.</span>
+    </div>
+    <div class="rv">
+      <p>Two colors, because the message doesn't need decoration. Black for the work. White for the honesty. Everything else is noise.</p>
+      <p>The green and gold aren't colors you wear everywhere — they're the signal. The stamp that says this one was chosen, not picked up by accident.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="pad join" id="join">
+  <div class="wrap">
+    <div class="kicker rv">Get In</div>
+    <h2 class="rv">Pick A Side</h2>
+    <p class="rv">Drop 001 is moving now. Slide in the DMs with your size and what you want, and we'll lock it in. Early supporters get first look at what's next.</p>
+    <div class="join__actions rv">
+      <a class="btn btn--fill" href="https://instagram.com/doordont434" target="_blank" rel="noopener">DM @doordont434</a>
+      <a class="btn btn--ghost" href="#drop">Back To The Drop</a>
+    </div>
+    <div class="join__note rv">Do Or Don't · A Brand And A Way Of Living</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__logo">Do Or Don't<small>Est. D.O.D · Black &amp; White</small></div>
+      <div class="foot__links">
+        <div class="foot__col"><b>Explore</b><div><a href="#code">The Code</a></div><div><a href="#mark">The Mark</a></div><div><a href="#drop">Drop 001</a></div></div>
+        <div class="foot__col"><b>Connect</b><div><a href="https://instagram.com/doordont434" target="_blank" rel="noopener">@doordont434</a></div><div><a href="https://instagram.com/doordont434" target="_blank" rel="noopener">Order By DM</a></div></div>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© <span id="yr">2026</span> Do Or Don't — All Rights Reserved</span>
+      <span>Do It Or Don't. There Is No Try.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.14, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.rv').forEach(function(el,i){
+  el.style.transitionDelay = (Math.min(i%4,3)*70)+'ms';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
